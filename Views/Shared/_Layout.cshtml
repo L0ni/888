@@ -1,0 +1,14 @@
+﻿<nav>
+    <a asp-controller="Products" asp-action="Index">Товары</a>
+
+    @{
+        var role = Context.Session.GetString("UserRole");
+    }
+
+    @if (role == "Менеджер" || role == "Администратор")
+    {
+        <a asp-controller="Orders" asp-action="Index">Заказы</a>
+    }
+
+    <a asp-controller="Account" asp-action="Logout">Выход</a>
+</nav>

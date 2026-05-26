@@ -1,0 +1,32 @@
+﻿@page
+@model _111.Views.Account.LoginModel
+
+@{
+    ViewData["Title"] = "Вход в систему";
+}
+
+<div class="login-container">
+    <img src="~/images/picture.png" class="logo" alt="Логотип" />
+
+    <h1>ООО «Обувь»</h1>
+    <h2>Вход в систему</h2>
+
+    @if (ViewBag.Error != null)
+    {
+        <div class="error">@ViewBag.Error</div>
+    }
+
+    <form method="post">
+        <label>Логин</label>
+        <input type="text" name="login" required />
+
+        <label>Пароль</label>
+        <input type="password" name="password" required />
+
+        <button type="submit">Войти</button>
+    </form>
+
+    <a class="guest-button" asp-controller="Account" asp-action="Guest">
+        Войти как гость
+    </a>
+</div>

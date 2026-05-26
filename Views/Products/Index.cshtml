@@ -1,0 +1,78 @@
+﻿@page
+@* @model _111.Views.Products.IndexModel *@
+
+@model List<_111.Models.Product>
+@{
+    ViewData["Title"] = "Каталог товаров";
+    string role = ViewBag.Role;
+    bool canUseFilters = ViewBag.CanUseFilters;
+}
+
+<h1>Каталог товаров</h1>
+
+<div class="top-panel">
+    <img src="~/images/picture.png" class="header-logo" alt="Логотип" />
+
+    <div>
+        <p>Роль: <b>@role</b></p>
+        <a asp-controller="Account" asp-action="Logout">Выйти</a>
+    </div>
+</div>
+
+@if (canUseFilters)
+{
+    <form method="get" class="filter-panel">
+        <input type="text" name="search" placeholder="Поиск товара" />
+
+        <select name="category">
+            <option value="">Все категории</option>
+            @foreach (var category in ViewBag.Categories)
+            {
+                <option value="@category">@category</option>
+            }
+        </select>
+
+        <select name="sort">
+            <option value="">Без сортировки</option>
+            <option value="name">По названию</option>
+            <option value="price_asc">Цена ↑</option>
+            <option value="price_desc">Цена ↓</option>
+            <option value="discount_desc">Скидка ↓</option>
+        </select>
+
+        <button type="submit">Применить</button>
+    </form>
+}
+
+@if (role == "Администратор")
+{
+    <a class="action-button" asp-action="Create">Добавить товар</a>
+}
+
+<div class="product-list">
+    @foreach (var product in Model)
+    {
+        string discountClass = product.Discount > 15 ? "discount-high" : "";
+
+        <div class="product-card @discountClass">
+            <img src="~/images/@product.Photo" alt="@product.Name" />
+
+            <h3>@product.Name</h3>
+
+            <p><b>Артикул:</b> @product.Article</p>
+            <p><b>Цена:</b> @product.Price руб.</p>
+            <p><b>Скидка:</b> @product.Discount%</p>
+            <p><b>На складе:</b> @product.QuantityInStock</p>
+            <p><b>Категория:</b> @product.Category</p>
+            <p>@product.Description</p>
+
+            @if (role == "Администратор")
+            {
+                <div class="admin-actions">
+                    <a asp-action="Edit" asp-route-id="@product.Article">Редактировать</a>
+                    <a asp-action="Delete" asp-route-id="@product.Article">Удалить</a>
+                </div>
+            }
+        </div>
+    }
+</div>

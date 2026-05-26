@@ -1,0 +1,127 @@
+body {
+    margin: 0;
+    font-family: "Times New Roman", serif;
+    background-color: white;
+    color: black;
+}
+
+h1, h2, h3 {
+    font-family: "Times New Roman", serif;
+}
+
+nav {
+    background-color: #7FFF00;
+    padding: 15px;
+}
+
+    nav a {
+        margin-right: 20px;
+        color: black;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+.login-container {
+    width: 400px;
+    margin: 60px auto;
+    padding: 30px;
+    background-color: #7FFF00;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.logo {
+    max-width: 150px;
+    height: auto;
+}
+
+.header-logo {
+    max-width: 90px;
+    height: auto;
+}
+
+input, select {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    font-family: "Times New Roman", serif;
+}
+
+button, .action-button, .guest-button {
+    display: inline-block;
+    background-color: #00FA9A;
+    padding: 10px 18px;
+    border: none;
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+    font-family: "Times New Roman", serif;
+    margin-top: 10px;
+}
+
+.error {
+    color: darkred;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.top-panel {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #7FFF00;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+.filter-panel {
+    background-color: #7FFF00;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+.product-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.product-card {
+    width: 260px;
+    border: 1px solid #ccc;
+    padding: 15px;
+    background-color: white;
+}
+
+    .product-card img {
+        width: 100%;
+        height: 180px;
+        object-fit: contain;
+    }
+
+.discount-high {
+    background-color: #2E8B57;
+    color: white;
+}
+
+.admin-actions a {
+    display: inline-block;
+    margin-right: 10px;
+    color: blue;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+}
+
+th {
+    background-color: #7FFF00;
+}
+
+th, td {
+    border: 1px solid black;
+    padding: 8px;
+}
